@@ -164,6 +164,62 @@
             margin-top: 1.5rem;
         }
     </style>
+
+    <style>
+    /* ===== PlayzoX admin polish (animations + professional finish) ===== */
+    @keyframes pzSecIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @keyframes pzRowIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+    @keyframes pzPop { 0% { transform: scale(.85); opacity: 0; } 60% { transform: scale(1.04); opacity: 1; } 100% { transform: scale(1); } }
+    @keyframes pzShine { to { background-position: 200% center; } }
+    @keyframes pzPulseRing { 0% { box-shadow: 0 0 0 0 rgba(250,204,21,.45); } 100% { box-shadow: 0 0 0 14px rgba(250,204,21,0); } }
+    .section.active { animation: pzSecIn .45s cubic-bezier(.2,.8,.2,1); }
+    .card { transition: border-color .25s, box-shadow .25s; }
+    .card:hover { border-color: rgba(250,204,21,.28); }
+    .btn { transition: transform .15s, box-shadow .2s, filter .2s, background-color .2s; }
+    .btn:active:not(:disabled) { transform: scale(.96); }
+    .offcanvas-body .nav-link { transition: background-color .2s, padding-left .2s, color .2s, border-color .2s; }
+    .offcanvas-body .nav-link:hover { padding-left: 1.5rem; }
+    .table-hover > tbody > tr { transition: background-color .2s; }
+    .modal.fade .modal-dialog { transform: translateY(26px) scale(.97); transition: transform .3s cubic-bezier(.2,.8,.2,1), opacity .3s; }
+    .modal.show .modal-dialog { transform: none; }
+    .form-control:focus, .form-select:focus { box-shadow: 0 0 0 .2rem rgba(250,204,21,.18) !important; border-color: rgba(250,204,21,.6) !important; }
+    ::selection { background: rgba(250,204,21,.35); }
+    * { scrollbar-width: thin; scrollbar-color: #475569 transparent; }
+    /* YouTubers */
+    .yt-hero { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 18px; padding: 18px 20px; border-radius: 16px; border: 1px solid rgba(250,204,21,.25); background: radial-gradient(120% 140% at 0% 0%, rgba(239,68,68,.16), transparent 55%), linear-gradient(135deg, #1E293B, #172036); position: relative; overflow: hidden; }
+    .yt-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.05) 50%, transparent 70%); background-size: 250% 100%; animation: pzShine 5s linear infinite; pointer-events: none; }
+    .yt-title { margin: 0; font-size: 1.35rem; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .yt-title i { color: #EF4444; filter: drop-shadow(0 0 8px rgba(239,68,68,.6)); }
+    .yt-sub { margin: 4px 0 0; font-size: .85rem; color: var(--text-secondary); max-width: 560px; }
+    .yt-btn-primary { background: var(--accent-gradient); color: #0F172A; font-weight: 700; border: 0; border-radius: 12px; padding: 10px 18px; animation: pzPulseRing 2.4s ease-out infinite; position: relative; z-index: 1; }
+    .yt-btn-primary:hover { filter: brightness(1.08); color: #0F172A; }
+    .yt-stat { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 16px; background: var(--card-bg); border: 1px solid var(--border-color); border-left: 4px solid var(--c, #FACC15); transition: transform .25s, box-shadow .25s; animation: pzPop .5s ease backwards; height: 100%; }
+    .yt-stat:hover { transform: translateY(-4px); box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+    .yt-stat > i { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: var(--c, #FACC15); background: color-mix(in srgb, var(--c, #FACC15) 16%, transparent); flex: 0 0 auto; }
+    .yt-stat-v { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
+    .yt-stat-l { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--text-secondary); }
+    .yt-card .card-header { background: transparent; border-bottom: 1px solid var(--border-color); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .yt-table thead th { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-secondary); font-weight: 600; border-bottom: 1px solid var(--border-color); white-space: nowrap; }
+    .yt-table td { vertical-align: middle; }
+    .yt-row { animation: pzRowIn .4s ease backwards; }
+    .yt-who { display: flex; align-items: center; gap: 11px; min-width: 180px; }
+    .yt-avatar { width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; background: linear-gradient(135deg, #EF4444, #F97316); box-shadow: 0 4px 12px rgba(239,68,68,.35); flex: 0 0 auto; }
+    .yt-name { font-weight: 600; line-height: 1.2; }
+    .yt-code { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 30px; font-family: ui-monospace, Menlo, Consolas, monospace; font-weight: 700; font-size: .82rem; letter-spacing: .05em; color: #FDE68A; background: rgba(250,204,21,.1); border: 1px dashed rgba(250,204,21,.5); cursor: pointer; transition: all .2s; user-select: all; }
+    .yt-code:hover { background: rgba(250,204,21,.2); transform: scale(1.04); }
+    .yt-code .bi-youtube { color: #EF4444; }
+    .yt-money { font-weight: 700; color: #6EE7B7; white-space: nowrap; }
+    .yt-dim { opacity: .55; }
+    .yt-empty { text-align: center; padding: 38px 16px; color: var(--text-secondary); }
+    .yt-empty i { font-size: 2.6rem; display: block; margin-bottom: 8px; color: #EF4444; opacity: .8; }
+    .yt-found { display: none; margin-top: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid rgba(16,185,129,.5); background: rgba(16,185,129,.1); animation: pzPop .4s ease; }
+    .yt-found.on { display: flex; align-items: center; gap: 12px; }
+    .yt-found.bad { border-color: rgba(239,68,68,.5); background: rgba(239,68,68,.1); }
+    .yt-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 30px; font-size: .78rem; font-weight: 600; background: rgba(255,255,255,.07); border: 1px solid var(--border-color); }
+    .yt-bar { height: 5px; border-radius: 5px; background: rgba(255,255,255,.08); overflow: hidden; min-width: 70px; }
+    .yt-bar i { display: block; height: 100%; background: linear-gradient(90deg, #10B981, #FACC15); width: 0; transition: width .8s cubic-bezier(.2,.8,.2,1); }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+    </style>
 </head>
 <body>
 
@@ -220,6 +276,7 @@
                         </a> 
                     </li>
                     <li class="nav-item"> <a class="nav-link" href="#" data-section="referrals-section"><i class="bi bi-person-plus"></i> Referrals <span class="badge bg-info ms-1" id="pendingReferralCountBadge" style="display: none;">0</span></a> </li>
+                    <li class="nav-item"> <a class="nav-link" href="#" data-section="youtubers-section"><i class="bi bi-youtube"></i> YouTubers</a> </li>
                     <li class="nav-item"> <a class="nav-link" href="#" data-section="theme-section"><i class="bi bi-palette-fill"></i> Theme Customization</a> </li>
                     <li class="nav-item"> <a class="nav-link" href="#" data-section="settings-section"><i class="bi bi-gear"></i> Settings</a> </li>
                 </ul>
@@ -641,6 +698,36 @@
                 </div>
             </section>
 
+            <!-- YouTubers Section -->
+            <section id="youtubers-section" class="section">
+                <div class="yt-hero">
+                    <div style="position:relative;z-index:1">
+                        <h2 class="yt-title"><i class="bi bi-youtube"></i> YouTuber Partners</h2>
+                        <p class="yt-sub">Create a separate referral code for any YouTuber, then track how many users joined with it and how much they deposited.</p>
+                    </div>
+                    <button class="btn yt-btn-primary" id="ytOpenCreateBtn" type="button"><i class="bi bi-plus-lg me-1"></i> New YouTuber Code</button>
+                </div>
+                <div id="ytStatus" class="mb-3"></div>
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3"><div class="yt-stat" style="--c:#EF4444"><i class="bi bi-youtube"></i><div><div class="yt-stat-v" id="ytStatYT">0</div><div class="yt-stat-l">YouTubers</div></div></div></div>
+                    <div class="col-6 col-lg-3"><div class="yt-stat" style="--c:#60A5FA;animation-delay:.07s"><i class="bi bi-people-fill"></i><div><div class="yt-stat-v" id="ytStatUsers">0</div><div class="yt-stat-l">Users Joined</div></div></div></div>
+                    <div class="col-6 col-lg-3"><div class="yt-stat" style="--c:#A78BFA;animation-delay:.14s"><i class="bi bi-wallet2"></i><div><div class="yt-stat-v" id="ytStatDepositors">0</div><div class="yt-stat-l">Depositors</div></div></div></div>
+                    <div class="col-6 col-lg-3"><div class="yt-stat" style="--c:#10B981;animation-delay:.21s"><i class="bi bi-cash-stack"></i><div><div class="yt-stat-v" id="ytStatTotal">₹0</div><div class="yt-stat-l">Total Deposits</div></div></div></div>
+                </div>
+                <div class="card yt-card">
+                    <div class="card-header">
+                        <input type="search" class="form-control form-control-sm" id="ytSearchInput" placeholder="Search name, email or code..." style="max-width:290px;background:var(--primary-bg);color:var(--text-primary);border-color:var(--border-color)">
+                        <button class="btn btn-sm btn-outline-secondary" id="ytRefreshBtn" type="button"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-dark table-hover mb-0 yt-table">
+                            <thead><tr><th>YouTuber</th><th>Code</th><th class="text-center">Users</th><th class="text-center">Depositors</th><th class="text-end">Total Deposit</th><th class="text-center">Active</th><th class="text-end">Actions</th></tr></thead>
+                            <tbody id="ytTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
             <!-- Referrals Section -->
             <section id="referrals-section" class="section">
                 <h2>Manage Referrals</h2>
@@ -799,6 +886,37 @@
     <div class="modal fade" id="addTournamentModal" tabindex="-1"> <div class="modal-dialog modal-lg"> <div class="modal-content"> <div class="modal-header"> <h5 class="modal-title" id="tournamentModalTitle">Add New Tournament</h5> <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button> </div> <div class="modal-body"> <form id="tournamentForm"> <input type="hidden" id="tournamentEditId"> <div class="row"> <div class="col-md-6 mb-3"> <label for="tournamentGame" class="form-label">Game</label> <select class="form-select" id="tournamentGame" required></select> </div> <div class="col-md-6 mb-3"> <label for="tournamentName" class="form-label">Tournament Name</label> <input type="text" class="form-control" id="tournamentName" required> </div> <div class="col-md-6 mb-3"> <label for="tournamentStartTime" class="form-label">Start Date & Time</label> <input type="datetime-local" class="form-control" id="tournamentStartTime" required> </div> <div class="col-md-6 mb-3"> <label for="tournamentStatus" class="form-label">Status</label> <select class="form-select" id="tournamentStatus" required> <option value="upcoming">Upcoming</option> <option value="ongoing">Ongoing</option> <option value="completed">Completed</option> <option value="result">Result</option> <option value="cancelled">Cancelled</option> </select> </div> <div class="col-md-4 mb-3"> <label for="tournamentEntryFee" class="form-label">Entry Fee (₹)</label> <input type="number" class="form-control" id="tournamentEntryFee" min="0" value="0" required step="any"> </div> <div class="col-md-4 mb-3"> <label for="tournamentPrizePool" class="form-label">Total Prize Pool (₹)</label> <input type="number" class="form-control" id="tournamentPrizePool" min="0" value="0" step="any"> </div> <div class="col-md-4 mb-3"> <label for="tournamentPerKill" class="form-label">Per Kill Prize (₹)</label> <input type="number" class="form-control" id="tournamentPerKill" min="0" value="0" step="any"> </div> <div class="col-md-4 mb-3"> <label for="tournamentMaxPlayers" class="form-label">Max Players (0 for Unlimited)</label> <input type="number" class="form-control" id="tournamentMaxPlayers" min="0" value="0" required> </div><div class="col-md-4 mb-3"> <label for="tournamentMap" class="form-label">Map</label> <select class="form-select" id="tournamentMap"><option value="">-- Select map --</option><option>Bermuda</option><option>Purgatory</option><option>Kalahari</option><option>Alpine</option><option>NeXTerra</option><option>Solara</option><option value="Iron Cage">Iron Cage (Lone Wolf)</option><option>Other</option></select> </div><div class="col-md-4 mb-3"> <label for="tournamentMode" class="form-label">Mode</label> <select class="form-select" id="tournamentMode"><option value="Solo">Solo</option><option value="Duo">Duo</option><option value="Squad">Squad</option></select> </div> <div class="col-md-4 mb-3"> <label for="tournamentTags" class="form-label">Tags (comma-separated)</label> <input type="text" class="form-control" id="tournamentTags" placeholder="e.g., Erangel, TPP"> </div>
                             <div class="col-12 mb-3"> <label for="tournamentBannerUrl" class="form-label">Banner URL (16:9)</label> <input type="url" class="form-control" id="tournamentBannerUrl" placeholder="https://example.com/banner.jpg"> </div>
                             <div class="col-12 mb-3"> <label for="tournamentDescription" class="form-label">Description / Rules</label> <textarea class="form-control" id="tournamentDescription" rows="4"></textarea> </div> <div class="col-md-6 mb-3"> <label for="tournamentRoomId" class="form-label">Room ID</label> <input type="text" class="form-control" id="tournamentRoomId"> </div> <div class="col-md-6 mb-3"> <label for="tournamentRoomPassword" class="form-label">Room Password</label> <input type="text" class="form-control" id="tournamentRoomPassword"> </div> <div class="form-check mb-3 ms-2"> <input class="form-check-input" type="checkbox" id="tournamentShowIdPass"> <label class="form-check-label" for="tournamentShowIdPass"> Show ID/Pass?</label> </div> </div> <div id="addTournamentStatus" class="mt-2"></div></form> </div> <div class="modal-footer"> <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button> <button type="button" class="btn btn-primary" id="saveTournamentBtn">Save Tournament</button> </div> </div> </div> </div>
+    <!-- YouTuber: create code -->
+    <div class="modal fade" id="ytCreateModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title"><i class="bi bi-youtube text-danger me-2"></i>New YouTuber Code</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+            <div id="ytCreateStatus" class="mb-2"></div>
+            <label class="form-label">Find the YouTuber's account</label>
+            <div class="btn-group w-100 mb-2" role="group">
+                <input type="radio" class="btn-check" name="ytMode" id="ytModeEmail" value="email" checked><label class="btn btn-outline-warning btn-sm" for="ytModeEmail"><i class="bi bi-envelope me-1"></i>By Email</label>
+                <input type="radio" class="btn-check" name="ytMode" id="ytModeUid" value="uid"><label class="btn btn-outline-warning btn-sm" for="ytModeUid"><i class="bi bi-person-badge me-1"></i>By User ID</label>
+            </div>
+            <div class="input-group">
+                <input type="text" class="form-control" id="ytFindInput" placeholder="youtuber@gmail.com" autocomplete="off">
+                <button class="btn btn-warning" type="button" id="ytFindBtn"><i class="bi bi-search"></i> Find</button>
+            </div>
+            <div class="yt-found" id="ytFound"></div>
+            <div class="mt-3"><label class="form-label">Channel / display name</label><input type="text" class="form-control" id="ytNameInput" maxlength="40" placeholder="e.g. Gaming With Rahul"></div>
+            <div class="mt-3"><label class="form-label">Referral code <small class="text-muted">(4-16 letters or numbers, leave blank to auto-generate)</small></label>
+                <div class="input-group"><input type="text" class="form-control text-uppercase" id="ytCodeInput" maxlength="16" placeholder="RAHUL100" autocomplete="off" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.06em"><button class="btn btn-outline-secondary" type="button" id="ytGenBtn"><i class="bi bi-magic"></i> Generate</button></div>
+            </div>
+        </div>
+        <div class="modal-footer"><button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button type="button" class="btn yt-btn-primary" id="ytCreateBtn" style="animation:none"><i class="bi bi-check2-circle me-1"></i>Create Code</button></div>
+    </div></div></div>
+    <!-- YouTuber: users + deposits -->
+    <div class="modal fade" id="ytViewModal" tabindex="-1"><div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable"><div class="modal-content">
+        <div class="modal-header"><div><h5 class="modal-title" id="ytViewTitle">YouTuber</h5><div id="ytViewChips" class="d-flex flex-wrap gap-2 mt-2"></div></div><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body p-0"><div class="table-responsive"><table class="table table-dark table-hover mb-0 yt-table">
+            <thead><tr><th>#</th><th>User</th><th>Joined</th><th class="text-center">Deposits</th><th class="text-end">Total Deposited</th><th>Share</th><th>Last Deposit</th></tr></thead>
+            <tbody id="ytViewBody"></tbody></table></div></div>
+        <div class="modal-footer"><button type="button" class="btn btn-outline-info btn-sm" id="ytCsvBtn"><i class="bi bi-download me-1"></i>Download CSV</button><button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button></div>
+    </div></div></div>
+
     <div class="modal fade" id="userModal" tabindex="-1"> <div class="modal-dialog modal-lg modal-dialog-scrollable"> <div class="modal-content"> <div class="modal-header"> <h5 class="modal-title" id="userModalTitle">User Details</h5> <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button> </div> <div class="modal-body"> <div class="row"> <div class="col-md-6"> <h5>User Info</h5> <p><strong>UID:</strong> <small id="userDetailUid" class="text-muted user-uid-copy"></small> <i class="bi bi-clipboard copy-btn ms-1" data-target="#userDetailUid" title="Copy UID"></i></p> <p><strong>Email:</strong> <span id="userDetailEmail"></span></p> <p><strong>Name:</strong> <span id="userDetailName"></span></p> <p><strong>Created At:</strong> <span id="userDetailCreatedAt">N/A</span></p> <hr> <h5>Wallet</h5> <p>Total Balance: ₹<span id="userDetailBalance">0.00</span></p> <p>Winning Cash: ₹<span id="userDetailWinning">0.00</span></p> <p>Bonus Cash: ₹<span id="userDetailBonus">0.00</span></p> <hr> <h5>Referral Info</h5> <p><strong>Referral Code:</strong> <span id="userDetailReferralCode" class="text-info">N/A</span> <i class="bi bi-clipboard copy-btn ms-1" data-target="#userDetailReferralCode" title="Copy Code"></i></p> <p><strong>Referred By:</strong> <span id="userDetailReferredBy">N/A</span></p> <p><strong>Users Referred:</strong> <span id="userDetailReferredCount">N/A</span></p> </div> <div class="col-md-6"> <h5>Update Balance (Caution!)</h5> <form id="updateBalanceForm"> <input type="hidden" id="editUserUid"> <div class="row"> <div class="col-md-6 mb-3"> <label for="balanceUpdateAmount" class="form-label">Amount (+/-)</label> <input type="number" step="any" class="form-control" id="balanceUpdateAmount" placeholder="e.g., 50 or -20" required> </div> <div class="col-md-6 mb-3"> <label for="balanceUpdateType" class="form-label">Balance Type</label> <select id="balanceUpdateType" class="form-select" required> <option value="">--Select--</option> <option value="balance">Total Balance</option> <option value="winningCash">Winning Cash</option> <option value="bonusCash">Bonus Cash</option> </select> </div> </div> <div class="mb-3"> <label for="balanceUpdateReason" class="form-label">Reason</label> <input type="text" class="form-control" id="balanceUpdateReason" placeholder="Manual Deposit, Correction etc." required> </div> <button type="submit" class="btn btn-warning">Update Balance</button> <div id="balanceUpdateStatus" class="mt-2"></div> </form> <hr> <h5>Status & Actions</h5> <p>Current Status: <span id="userDetailStatus" class="fw-bold"></span></p> <button class="btn btn-sm mb-2" id="userBlockBtn"></button> <button class="btn btn-sm btn-danger mb-2" id="userDeleteBtn"><i class="bi bi-trash"></i> Delete User (DB Only)</button> <hr> 
                          <!-- =========== NEW USER NOTIFICATION FORM ========== -->
                          <h5>Send Notification (Individual)</h5>
@@ -901,7 +1019,7 @@
     <script type="module">
         // Firebase Imports
         import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
-        import { getDatabase, ref, get, set, update, push, query, orderByChild, equalTo, onValue, off, remove, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
+        import { getDatabase, ref, get, set, update, push, query, orderByChild, equalTo, limitToLast, onValue, off, remove, serverTimestamp, runTransaction } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-auth.js";
 
  const firebaseConfig = {
@@ -1319,6 +1437,7 @@
                     const activeRTabBtn = querySel('#referralTabs .nav-link.active') || getElement('pending-referrals-tab');
                     if (activeRTabBtn) getComponentInstance(activeRTabBtn, 'Tab')?.show();
                     break;
+                 case 'youtubers-section': loadYouTubers(); break;
                  case 'settings-section': loadSettings(); break;
                  case 'theme-section': loadThemeSettings(); break; // NEW
                  case 'notifications-section': loadGlobalNotificationHistory(); break;
@@ -2961,6 +3080,183 @@
         }
 
         function filterUsers() { const searchTerm = elements.userSearchInput.value.toLowerCase().trim(); const filteredUsers = Object.values(fullUserDataCache).filter(user => user.displayName?.toLowerCase().includes(searchTerm) || user.email?.toLowerCase().includes(searchTerm)); renderUsersTable(filteredUsers); }
+
+
+        // =====================================================================
+        // YOUTUBERS: admin-created referral codes, joined users and their deposits
+        //   youtubers/{CODE}            -> { name, active, createdAt }      (public read by code, admin write)
+        //   youtuberOwners/{CODE}       -> { uid, email, displayName }       (admin only)
+        //   youtuberMembers/{CODE}/{uid}-> { email, name, joinedAt }         (written by the new user at signup)
+        // =====================================================================
+        const YT = { list: {}, owners: {}, members: {}, dep: {}, found: null, viewCode: null, rows: [] };
+        const ytMoney = (n) => '₹' + (Number(n) || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+        const ytCodeOk = (c) => /^[A-Z0-9_-]{4,16}$/.test(c);
+        function ytCount(el, to, money) {
+            if (!el) return; const from = Number(el.dataset.v || 0); el.dataset.v = to; const t0 = performance.now(), dur = 900;
+            const ease = (x) => 1 - Math.pow(1 - x, 3);
+            (function f(now) { const k = Math.min(1, (now - t0) / dur), v = from + (to - from) * ease(k); el.textContent = money ? ytMoney(Math.round(v)) : Math.round(v).toLocaleString('en-IN'); if (k < 1) requestAnimationFrame(f); })(t0);
+        }
+        function ytStatus(msg, type = 'danger', hide = 5000) { showStatus(getElement('ytStatus'), msg, type, hide); }
+
+        async function loadYouTubers(refreshDeposits = true) {
+            const body = getElement('ytTableBody'); if (!body || !db) return;
+            body.innerHTML = tableLoadingPlaceholderHtml(7);
+            try {
+                const [y, o, m] = await Promise.all([get(ref(db, 'youtubers')), get(ref(db, 'youtuberOwners')), get(ref(db, 'youtuberMembers'))]);
+                YT.list = y.val() || {}; YT.owners = o.val() || {}; YT.members = m.val() || {};
+                renderYouTubers();
+                await ytLoadDeposits(refreshDeposits);
+                renderYouTubers();
+            } catch (e) {
+                console.error('YouTubers load', e);
+                body.innerHTML = `<tr><td colspan="7" class="text-center text-danger p-4">Could not load: ${sanitizeHTML(e.message)}. Check that the new Firebase rules are published.</td></tr>`;
+            }
+        }
+        async function ytLoadDeposits(force) {
+            const uids = [...new Set(Object.values(YT.members).flatMap(m => Object.keys(m || {})))].filter(u => force || !YT.dep[u]);
+            let i = 0;
+            const worker = async () => {
+                while (i < uids.length) {
+                    const uid = uids[i++];
+                    try {
+                        const s = await get(query(ref(db, `transactions/${uid}`), limitToLast(500)));
+                        let total = 0, count = 0, last = 0;
+                        s.forEach(c => { const t = c.val(); if (t && /deposit/i.test(t.type || '') && Number(t.amount) > 0) { total += Number(t.amount); count++; last = Math.max(last, Number(t.timestamp) || 0); } });
+                        YT.dep[uid] = { total, count, last };
+                    } catch (e) { YT.dep[uid] = { total: 0, count: 0, last: 0, err: true }; }
+                }
+            };
+            await Promise.all(Array.from({ length: 6 }, worker));
+        }
+        function ytSummary(code) {
+            const mem = YT.members[code] || {}, uids = Object.keys(mem); let total = 0, depositors = 0, loaded = true;
+            uids.forEach(u => { const d = YT.dep[u]; if (!d) { loaded = false; return; } total += d.total; if (d.count > 0) depositors++; });
+            return { users: uids.length, depositors, total, loaded };
+        }
+        function renderYouTubers() {
+            const body = getElement('ytTableBody'); if (!body) return;
+            const q = (getElement('ytSearchInput')?.value || '').toLowerCase().trim();
+            let rows = Object.keys(YT.list).map(code => ({ code, y: YT.list[code] || {}, o: YT.owners[code] || {}, s: ytSummary(code) }));
+            const all = rows;
+            if (q) rows = rows.filter(r => `${r.code} ${r.y.name || ''} ${r.o.email || ''}`.toLowerCase().includes(q));
+            rows.sort((a, b) => b.s.total - a.s.total || b.s.users - a.s.users);
+            const tot = all.reduce((a, r) => ({ u: a.u + r.s.users, d: a.d + r.s.depositors, t: a.t + r.s.total }), { u: 0, d: 0, t: 0 });
+            ytCount(getElement('ytStatYT'), all.length); ytCount(getElement('ytStatUsers'), tot.u); ytCount(getElement('ytStatDepositors'), tot.d); ytCount(getElement('ytStatTotal'), tot.t, true);
+            if (!rows.length) { body.innerHTML = `<tr><td colspan="7"><div class="yt-empty"><i class="bi bi-youtube"></i>${all.length ? 'No YouTuber matches your search.' : 'No YouTuber codes yet. Tap <b>New YouTuber Code</b> to create the first one.'}</div></td></tr>`; return; }
+            body.innerHTML = rows.map((r, i) => {
+                const name = sanitizeHTML(r.y.name || r.o.displayName || r.code), email = sanitizeHTML(r.o.email || ''), active = r.y.active !== false;
+                return `<tr class="yt-row ${active ? '' : 'yt-dim'}" style="animation-delay:${Math.min(i, 12) * 45}ms">
+                    <td><div class="yt-who"><span class="yt-avatar">${sanitizeHTML((name[0] || 'Y').toUpperCase())}</span><div><div class="yt-name">${name}</div><small class="text-muted">${email}</small></div></div></td>
+                    <td><span class="yt-code" data-code="${r.code}" title="Tap to copy"><i class="bi bi-youtube"></i>${r.code}<i class="bi bi-clipboard"></i></span></td>
+                    <td class="text-center"><b>${r.s.users}</b></td>
+                    <td class="text-center">${r.s.loaded ? r.s.depositors : '<span class="spinner-border spinner-border-sm text-secondary"></span>'}</td>
+                    <td class="text-end yt-money">${r.s.loaded ? ytMoney(r.s.total) : '…'}</td>
+                    <td class="text-center"><div class="form-check form-switch d-inline-block m-0"><input class="form-check-input yt-toggle" type="checkbox" data-code="${r.code}" ${active ? 'checked' : ''}></div></td>
+                    <td class="text-end text-nowrap"><button class="btn btn-sm btn-outline-info yt-view" data-code="${r.code}"><i class="bi bi-people me-1"></i>Users</button>${r.s.users === 0 ? ` <button class="btn btn-sm btn-outline-danger yt-del" data-code="${r.code}" title="Delete code"><i class="bi bi-trash"></i></button>` : ''}</td></tr>`;
+            }).join('');
+        }
+
+        // ----- details modal -----
+        function ytMemberRows(code) {
+            const mem = YT.members[code] || {};
+            return Object.keys(mem).map(uid => ({ uid, ...mem[uid], dep: YT.dep[uid] || { total: 0, count: 0, last: 0 } })).sort((a, b) => b.dep.total - a.dep.total || (b.joinedAt || 0) - (a.joinedAt || 0));
+        }
+        function openYtView(code) {
+            YT.viewCode = code; const y = YT.list[code] || {}, s = ytSummary(code), rows = ytMemberRows(code), max = Math.max(1, ...rows.map(r => r.dep.total));
+            getElement('ytViewTitle').innerHTML = `<i class="bi bi-youtube text-danger me-2"></i>${sanitizeHTML(y.name || code)} <span class="yt-code ms-2" style="cursor:default">${code}</span>`;
+            getElement('ytViewChips').innerHTML = `<span class="yt-chip"><i class="bi bi-people-fill text-info"></i>${s.users} users</span><span class="yt-chip"><i class="bi bi-wallet2 text-warning"></i>${s.depositors} depositors</span><span class="yt-chip"><i class="bi bi-cash-stack text-success"></i>${ytMoney(s.total)} deposited</span>`;
+            getElement('ytViewBody').innerHTML = rows.length ? rows.map((r, i) => `<tr class="yt-row" style="animation-delay:${Math.min(i, 14) * 35}ms"><td>${i + 1}</td><td><div class="fw-semibold">${sanitizeHTML(r.name || '-')}</div><small class="text-muted">${sanitizeHTML(r.email || r.uid)}</small></td><td>${formatDate(r.joinedAt)}</td><td class="text-center">${r.dep.count}</td><td class="text-end yt-money">${ytMoney(r.dep.total)}</td><td style="min-width:110px"><div class="yt-bar"><i data-w="${Math.round(r.dep.total / max * 100)}"></i></div></td><td>${r.dep.last ? formatDate(r.dep.last) : '<span class="text-muted">No deposit</span>'}</td></tr>`).join('') : `<tr><td colspan="7"><div class="yt-empty"><i class="bi bi-person-plus"></i>No user has joined with this code yet.</div></td></tr>`;
+            bootstrap.Modal.getOrCreateInstance(getElement('ytViewModal')).show();
+            setTimeout(() => getElement('ytViewBody').querySelectorAll('.yt-bar i').forEach(b => b.style.width = b.dataset.w + '%'), 250);
+        }
+        function ytCsv() {
+            const code = YT.viewCode; if (!code) return;
+            const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+            const lines = [['User', 'Email', 'User ID', 'Joined', 'Deposits', 'Total Deposited', 'Last Deposit'].map(esc).join(',')];
+            ytMemberRows(code).forEach(r => lines.push([r.name, r.email, r.uid, formatDate(r.joinedAt), r.dep.count, r.dep.total, r.dep.last ? formatDate(r.dep.last) : ''].map(esc).join(',')));
+            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/csv' })); a.download = `youtuber_${code}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        }
+
+        // ----- create code -----
+        function ytResetCreate() {
+            YT.found = null; getElement('ytFound').className = 'yt-found'; getElement('ytFound').innerHTML = '';
+            ['ytFindInput', 'ytNameInput', 'ytCodeInput'].forEach(id => getElement(id).value = ''); getElement('ytModeEmail').checked = true; clearStatus(getElement('ytCreateStatus'));
+            getElement('ytFindInput').placeholder = 'youtuber@gmail.com';
+        }
+        function ytShowFound(html, ok) { const f = getElement('ytFound'); f.className = 'yt-found on' + (ok ? '' : ' bad'); f.innerHTML = html; }
+        async function ytFindUser() {
+            const mode = querySel('input[name="ytMode"]:checked')?.value || 'email', val = getElement('ytFindInput').value.trim(), btn = getElement('ytFindBtn');
+            YT.found = null; if (!val) { ytShowFound('<i class="bi bi-exclamation-circle text-danger fs-4"></i><div>Enter an email or user ID first.</div>', false); return; }
+            btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm"></span>';
+            try {
+                let uid = null, u = null;
+                if (mode === 'uid') {
+                    if (!/^[A-Za-z0-9_-]{6,128}$/.test(val)) throw new Error('That is not a valid user ID.');
+                    const s = await get(ref(db, `users/${val}`)); if (s.exists()) { uid = val; u = s.val(); }
+                } else {
+                    for (const e of [...new Set([val, val.toLowerCase()])]) { const s = await get(query(ref(db, 'users'), orderByChild('email'), equalTo(e))); if (s.exists()) { uid = Object.keys(s.val())[0]; u = s.val()[uid]; break; } }
+                }
+                if (!u) throw new Error('No user found. The YouTuber must register in the app first.');
+                const dup = Object.keys(YT.owners).find(c => YT.owners[c]?.uid === uid);
+                YT.found = { uid, email: u.email || '', displayName: u.displayName || '', dup };
+                ytShowFound(`<span class="yt-avatar">${sanitizeHTML(((u.displayName || u.email || 'U')[0]).toUpperCase())}</span><div class="flex-grow-1"><div class="fw-semibold">${sanitizeHTML(u.displayName || 'User')}</div><small class="text-muted">${sanitizeHTML(u.email || '')} · ${uid}</small>${dup ? `<div class="text-warning small mt-1"><i class="bi bi-exclamation-triangle me-1"></i>Already has code <b>${dup}</b></div>` : ''}</div><i class="bi bi-check-circle-fill text-success fs-4"></i>`, true);
+                if (!getElement('ytNameInput').value) getElement('ytNameInput').value = u.displayName || '';
+            } catch (e) { ytShowFound(`<i class="bi bi-x-circle-fill text-danger fs-4"></i><div>${sanitizeHTML(e.message)}</div>`, false); }
+            finally { btn.disabled = false; btn.innerHTML = '<i class="bi bi-search"></i> Find'; }
+        }
+        function ytGenCode() {
+            const base = (getElement('ytNameInput').value || YT.found?.displayName || '').replace(/[^A-Za-z]/g, '').toUpperCase().slice(0, 6) || 'YT';
+            getElement('ytCodeInput').value = (base + Math.floor(100 + Math.random() * 900)).slice(0, 16);
+        }
+        async function ytCreate() {
+            const st = getElement('ytCreateStatus'), btn = getElement('ytCreateBtn'); clearStatus(st);
+            if (!YT.found) { showStatus(st, 'Find the YouTuber account first (email or user ID).', 'warning', 4000); return; }
+            if (YT.found.dup) { showStatus(st, `This user already has the code ${YT.found.dup}.`, 'warning', 5000); return; }
+            const name = getElement('ytNameInput').value.trim() || YT.found.displayName || 'YouTuber';
+            if (!getElement('ytCodeInput').value.trim()) ytGenCode();
+            const code = getElement('ytCodeInput').value.trim().toUpperCase();
+            if (!ytCodeOk(code)) { showStatus(st, 'Code must be 4-16 characters: letters, numbers, - or _.', 'warning', 5000); return; }
+            btn.disabled = true; btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Creating…';
+            try {
+                if ((await get(ref(db, `youtubers/${code}`))).exists()) throw new Error(`The code ${code} is already taken.`);
+                if ((await get(query(ref(db, 'users'), orderByChild('referralCode'), equalTo(code)))).exists()) throw new Error(`The code ${code} clashes with a normal user referral code. Pick another.`);
+                const up = {}; up[`youtubers/${code}`] = { name, active: true, createdAt: serverTimestamp() };
+                up[`youtuberOwners/${code}`] = { uid: YT.found.uid, email: YT.found.email, displayName: YT.found.displayName, createdAt: serverTimestamp() };
+                await update(ref(db), up);
+                bootstrap.Modal.getInstance(getElement('ytCreateModal'))?.hide();
+                ytStatus(`Code ${code} created for ${name}. Share it with them.`, 'success', 6000); pzToast(`Code ${code} created`);
+                loadYouTubers(false);
+            } catch (e) { console.error(e); showStatus(st, e.message, 'danger', false); }
+            finally { btn.disabled = false; btn.innerHTML = '<i class="bi bi-check2-circle me-1"></i>Create Code'; }
+        }
+
+        function initYouTubers() {
+            getElement('ytOpenCreateBtn')?.addEventListener('click', () => { ytResetCreate(); bootstrap.Modal.getOrCreateInstance(getElement('ytCreateModal')).show(); });
+            getElement('ytRefreshBtn')?.addEventListener('click', () => loadYouTubers(true));
+            getElement('ytSearchInput')?.addEventListener('input', renderYouTubers);
+            getElement('ytFindBtn')?.addEventListener('click', ytFindUser);
+            getElement('ytFindInput')?.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); ytFindUser(); } });
+            querySelAll('input[name="ytMode"]').forEach(r => r.addEventListener('change', () => { getElement('ytFindInput').placeholder = r.value === 'uid' && r.checked ? 'Paste the user ID' : 'youtuber@gmail.com'; }));
+            getElement('ytGenBtn')?.addEventListener('click', ytGenCode);
+            getElement('ytCodeInput')?.addEventListener('input', (e) => { e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, ''); });
+            getElement('ytCreateBtn')?.addEventListener('click', ytCreate);
+            getElement('ytCsvBtn')?.addEventListener('click', ytCsv);
+            getElement('ytTableBody')?.addEventListener('click', async (e) => {
+                const codeEl = e.target.closest('.yt-code'), view = e.target.closest('.yt-view'), del = e.target.closest('.yt-del');
+                if (codeEl) { try { await navigator.clipboard.writeText(codeEl.dataset.code); pzToast('Code copied: ' + codeEl.dataset.code); } catch (_) { pzToast(codeEl.dataset.code); } }
+                else if (view) openYtView(view.dataset.code);
+                else if (del) {
+                    const c = del.dataset.code; if (!await pzConfirm('Delete code?', `Delete ${c}? Nobody has joined with it yet.`, true)) return;
+                    try { const up = {}; up[`youtubers/${c}`] = null; up[`youtuberOwners/${c}`] = null; await update(ref(db), up); ytStatus(`Code ${c} deleted.`, 'success', 3500); loadYouTubers(false); } catch (err) { ytStatus('Delete failed: ' + err.message); }
+                }
+            });
+            getElement('ytTableBody')?.addEventListener('change', async (e) => {
+                const t = e.target.closest('.yt-toggle'); if (!t) return;
+                try { await update(ref(db, `youtubers/${t.dataset.code}`), { active: t.checked }); YT.list[t.dataset.code].active = t.checked; renderYouTubers(); pzToast(t.checked ? 'Code enabled' : 'Code disabled'); }
+                catch (err) { t.checked = !t.checked; ytStatus('Could not update: ' + err.message); }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', initYouTubers);
 
         // --- Initialization ---
         document.addEventListener('DOMContentLoaded', () => {
